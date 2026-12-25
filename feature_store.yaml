@@ -1,0 +1,9 @@
+# ~/marketdata/feast/feature_store.yaml  — DO NOT add feature definitions yet
+project: microprice
+registry: data/registry.db
+provider: local
+offline_store:
+  type: duckdb
+online_store:
+  type: sqlite          # declared but NEVER materialised — see memo §6.2
+  path: data/online.db
