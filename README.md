@@ -1,6 +1,23 @@
 # feast-ui
 
-A feast-ui project generated with genproj
+Pinned **Feast UI** image for the `microprice` feature store on ryzen.
+
+This repo builds `ghcr.io/nickbrett1/feast-ui:latest`: a `python:3.11-slim`
+image carrying Feast 0.66.0, DuckDB 1.5.6, ibis-framework 12.0.0, pyarrow 25.0.1
+and the grpcio packages the Feast UI server needs (`grpcio`,
+`grpcio-health-checking`, `grpcio-reflection`), running
+
+    feast ui --host 0.0.0.0 --port 8889
+
+There is no application code here: the feature-store project (`feature_store.yaml`,
+`data/registry.db`) is the host directory `/srv/appdata/feast`, bind-mounted at
+`/app` in the container, so the state lives outside the image. The version pins
+are in `pyproject.toml` (mirrored in `/srv/appdata/feast/version-register.txt` on
+ryzen); bump a pin and push, and Buildkite publishes a new `:latest` that the
+scoped Watchtower picks up.
+
+Deployment: `/srv/docker/feast/compose.yaml` (see `deploy/README.md`).
+URL: http://ryzen:8889 — migrated from the Mac Studio 2026-12-25.
 
 ## Capabilities
 

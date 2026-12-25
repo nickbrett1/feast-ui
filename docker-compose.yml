@@ -10,8 +10,10 @@
 services:
   app:
     image: ghcr.io/nickbrett1/feast-ui:latest
-    container_name: feast-ui
+    container_name: feast
     restart: unless-stopped
+    mem_limit: 1024m
+    memswap_limit: 1024m
 
     ports:
       - "0.0.0.0:8889:8889"
